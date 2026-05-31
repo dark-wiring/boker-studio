@@ -1,0 +1,5 @@
+date	size'/'remotesize	flags(request:Update,Range state:File response:Modified,Chunked,gZipped)	statuscode	status ('servermsg')	MIME	Etag|Date	URL	localfile	(from URL)
+10:39:28	0/0	---M--	301	error ('Moved%20Permanently')	text/html	date:Thu,%2028%20May%202026%2009:39:30%20GMT	https://preview.raddito.net/stuvia	C:/webby/htwlte/preview.raddito.net/stuvia.0.delayed	(from )
+10:39:29	69/69	---M-Z	200	added ('OK')	text/plain	date:Thu,%2028%20May%202026%2009:39:31%20GMT	https://preview.raddito.net/robots.txt		(from )
+10:39:31	220389/220389	---MCZ	200	added ('OK')	text/html	date:Thu,%2028%20May%202026%2009:39:32%20GMT	https://preview.raddito.net/stuvia/	C:/webby/htwlte/preview.raddito.net/stuvia/index.html	(from )
+10:39:33	42/42	---M-Z	405	error ('Method%20Not%20Allowed')	text/plain	date:Thu,%2028%20May%202026%2009:39:34%20GMT	https://preview.raddito.net/stuvia/xmlrpc.php	C:/webby/htwlte/preview.raddito.net/stuvia/xmlrpc.php	(from https://preview.raddito.net/stuvia/)

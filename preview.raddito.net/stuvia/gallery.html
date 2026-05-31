@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gallery Slider</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #fff; }
+
+  .gallery-wrapper {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+  }
+
+  /* The ONE full background image — always fully visible underneath */
+  .bg-full {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+  }
+
+  /* Panels row sits on top */
+  .panels {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: 1;
+  }
+
+  /* Each panel is a column. It has its OWN copy of the same image
+     positioned so its slice aligns perfectly with the bg beneath.
+     overflow:hidden clips it to the column width. */
+  .panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-right: 1px solid rgba(255,255,255,0.22);
+  }
+  .panel:last-child { border-right: none; }
+
+  /* Inner image — same image as bg, but positioned so its slice
+     lines up pixel-perfect. We translate it left by (panel-index / total-panels * 100%)
+     of the PANEL width × panels-count. Easier: set width to 600% and offset. */
+  .panel-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    /* 6 panels → inner is 6× wider than one panel = 600% of panel width */
+    width: 600%;
+    background-size: cover;
+    background-position: center;
+    /* translateX offsets so the correct slice shows through the clip */
+    /* panel 0: 0%, panel 1: -16.666%, panel 2: -33.333% etc */
+    transform: translateX(var(--offset, 0%));
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Hover: slide the inner image DOWN (translateY added to existing translateX) */
+  .panel:hover .panel-inner {
+    transform: translateX(var(--offset, 0%)) translateY(52px);
+  }
+
+  /* White overlay for the "active" panel (the selected/highlighted one) */
+  .panel-cap {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.90);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .panel.active .panel-cap {
+    opacity: 1;
+  }
+  .panel.active:hover .panel-cap {
+    transform: translateY(52px);
+  }
+
+  /* Label */
+  .panel-label {
+    position: absolute;
+    top: 26px;
+    left: 0; right: 0;
+    z-index: 2;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.35;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.55);
+    padding: 0 8px;
+    pointer-events: none;
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s;
+  }
+  .panel:hover .panel-label {
+    transform: translateY(-26px);
+  }
+  .panel.active .panel-label {
+    color: #111;
+    text-shadow: none;
+    font-weight: 500;
+  }
+  .panel.active:hover .panel-label {
+    transform: translateY(-26px);
+  }
+</style>
+</head>
+<body>
+
+<div class="gallery-wrapper">
+
+  <!-- The single full image always visible underneath -->
+  <div class="bg-full" id="bg-full"
+    style="background-image:url(https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-3.webp)">
+  </div>
+
+  <div class="panels" id="panels">
+
+    <div class="panel active" data-index="0" data-img="https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-1.webp">
+      <div class="panel-inner" style="background-image:url(https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-1.webp); --offset: 0%"></div>
+      <div class="panel-cap"></div>
+      <div class="panel-label">Podcast Studio</div>
+    </div>
+
+    <div class="panel" data-index="1" data-img="https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Feature-Space-2.webp">
+      <div class="panel-inner" style="background-image:url(https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Feature-Space-2.webp); --offset: calc(-100% / 6)"></div>
+      <div class="panel-cap"></div>
+      <div class="panel-label">Photography<br>Studio</div>
+    </div>
+
+    <div class="panel" data-index="2" data-img="https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Feature-Space-1.webp">
+      <div class="panel-inner" style="background-image:url(https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Feature-Space-1.webp); --offset: calc(-200% / 6)"></div>
+      <div class="panel-cap"></div>
+      <div class="panel-label">Video Production</div>
+    </div>
+
+    <div class="panel" data-index="3" data-img="https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-3.webp">
+      <div class="panel-inner" style="background-image:url(https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-3.webp); --offset: calc(-300% / 6)"></div>
+      <div class="panel-cap"></div>
+      <div class="panel-label">Meeting Room</div>
+    </div>
+
+    <div class="panel" data-index="4" data-img="https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-5.webp">
+      <div class="panel-inner" style="background-image:url(https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-5.webp); --offset: calc(-400% / 6)"></div>
+      <div class="panel-cap"></div>
+      <div class="panel-label">Content Creation</div>
+    </div>
+
+    <div class="panel" data-index="5" data-img="https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-4.webp">
+      <div class="panel-inner" style="background-image:url(https://preview.raddito.net/stuvia/wp-content/uploads/sites/227/2026/04/Gallery-4.webp); --offset: calc(-500% / 6)"></div>
+      <div class="panel-cap"></div>
+      <div class="panel-label">Multi-Purpose Loft</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const panels = document.querySelectorAll('.panel');
+  const bgFull = document.getElementById('bg-full');
+
+  panels.forEach(panel => {
+    panel.addEventListener('mouseenter', () => {
+      // Swap the single bg image to this panel's image
+      bgFull.style.backgroundImage = `url(${panel.dataset.img})`;
+
+      // Move active white cap to this panel only
+      panels.forEach(p => p.classList.remove('active'));
+      panel.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
